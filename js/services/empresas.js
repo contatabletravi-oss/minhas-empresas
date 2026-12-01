@@ -44,10 +44,17 @@ export const definirAtiva = (id, ativa) => atualizar(id, { ativa });
 // Obrigações da empresa (status "atrasada" já calculado pela visão).
 export async function obrigacoesDaEmpresa(id) {
   const { data, error } = await supabase.from('obligations_view')
-    .select('id,titulo,competencia,data_vencimento,status_efetivo,obligation_types(nome)')
+    .select('id,titulo,competencia,data_vencimento,status_efetivo,obligation_type_id')
     .eq('company_id', id).order('data_vencimento', { ascending: false }).limit(100);
   if (error) throw error;
-  return data;
+  const tipoIds = [...new Set(data.map(o => o.obligation_type_id).filter(Boolean))];
+  let nomes = new Map();
+  if (tipoIds.length) {
+    const r = await supabase.from('obligation_types').select('id,nome').in('id', tipoIds);
+    if (r.error) throw r.error;
+    nomes = new Map(r.data.map(t => [t.id, t.nome]));
+  }
+  return data.map(o => ({ ...o, obligation_types: { nome: nomes.get(o.obligation_type_id) } }));
 }
 
 // Últimas alterações nas obrigações da empresa.

@@ -4,7 +4,8 @@ import { iniciarLayout, aplicarPreferenciasLocais, aviso } from './layout.js';
 
 const MENU = [
   ['/', 'Dashboard', '▤'], ['/pages/empresas', 'Empresas', '▣'],
-  [null, 'Obrigações', '☑', 3], [null, 'Calendário', '▥', 5], [null, 'Tarefas', '✓', 8],
+  ['/pages/obrigacoes', 'Obrigações', '☑'], ['/pages/catalogo', 'Catálogo', '☰'],
+  [null, 'Calendário', '▥', 5], [null, 'Tarefas', '✓', 8],
   [null, 'Impostos e guias', '▤', 6], [null, 'Documentos', '▢', 6], [null, 'Relatórios', '▧', 7]
 ];
 
@@ -31,6 +32,10 @@ export async function iniciarPagina(atual) {
   </div><div id="avisos"></div>`;
   document.getElementById('btn-sair').onclick = sair;
   iniciarLayout(user, ws);
-  // Somente administrador e contador gerenciam empresas (o RLS reforça no banco).
-  return { user, ws, main: document.getElementById('conteudo'), podeEditar: ['administrador', 'contador'].includes(ws.perfil), aviso };
+  // Os botões só aparecem para quem pode usar; o RLS reforça no banco.
+  return {
+    user, ws, main: document.getElementById('conteudo'), aviso,
+    podeEditar: ['administrador', 'contador'].includes(ws.perfil),
+    podeObrigacoes: ['administrador', 'contador', 'fiscal'].includes(ws.perfil)
+  };
 }
