@@ -1,0 +1,9 @@
+.abas{display:flex;gap:.25rem;border-bottom:1px solid var(--linha);margin-bottom:1rem;flex-wrap:wrap}
+.aba{background:none;border:0;border-bottom:3px solid transparent;padding:.6rem 1rem;cursor:pointer;color:var(--tinta-2)}
+.aba[aria-selected=true]{color:var(--marca);border-bottom-color:var(--marca);font-weight:600}
+.geracao{display:flex;gap:.75rem;align-items:flex-end;flex-wrap:wrap}
+.geracao label{display:grid;gap:.2rem;font-size:.8rem;color:var(--tinta-2)}
+.geracao input,.geracao select{padding:.5rem .6rem;border:1px solid var(--linha);border-radius:var(--raio);background:var(--superficie);color:var(--tinta);font:inherit}
+details summary{cursor:pointer;color:var(--critico)}details ul{margin:.4rem 0 0;padding-left:1.1rem;font-size:.85rem}
+.previa{padding:.6rem .8rem;border:1px dashed var(--linha);border-radius:var(--raio);color:var(--tinta-2);font-size:.9rem;margin-bottom:.75rem}
+.oculto{display:none!important}

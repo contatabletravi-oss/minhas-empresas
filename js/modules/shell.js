@@ -4,7 +4,7 @@ import { iniciarLayout, aplicarPreferenciasLocais, aviso } from './layout.js';
 
 const MENU = [
   ['/', 'Dashboard', '▤'], ['/pages/empresas', 'Empresas', '▣'],
-  ['/pages/obrigacoes', 'Obrigações', '☑'], ['/pages/catalogo', 'Catálogo', '☰'],
+  ['/pages/obrigacoes', 'Obrigações', '☑'], ['/pages/catalogo', 'Catálogo', '☰'], ['/pages/automacao', 'Automação', '⟳'],
   [null, 'Calendário', '▥', 5], [null, 'Tarefas', '✓', 8],
   [null, 'Impostos e guias', '▤', 6], [null, 'Documentos', '▢', 6], [null, 'Relatórios', '▧', 7]
 ];
