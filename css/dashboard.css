@@ -1,7 +1,4 @@
 .painel-filtros{margin-top:1.5rem}
-.alternador{display:inline-flex;border:1px solid var(--linha);border-radius:var(--raio);overflow:hidden}
-.alternador button{background:var(--superficie);border:0;padding:.4rem .8rem;cursor:pointer;color:var(--tinta-2)}
-.alternador button[aria-pressed=true]{background:var(--marca);color:var(--marca-tinta)}
 .atencao{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.75rem;margin-bottom:1.25rem}
 .atencao .cartao{margin:0;border-left:4px solid var(--linha)}
 .atencao .critico{border-left-color:var(--critico)}.atencao .alerta{border-left-color:var(--alerta)}

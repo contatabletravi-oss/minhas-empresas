@@ -27,3 +27,11 @@ a{color:var(--marca)}
 .grade{display:grid;grid-template-columns:repeat(3,1fr);gap:0 .9rem}
 .grade .campo{margin-bottom:.75rem;font-size:.9rem}.grade .c2{grid-column:span 2}.grade .c3{grid-column:1/-1}
 @media(max-width:720px){.grade{grid-template-columns:1fr}.grade .c2,.grade .c3{grid-column:auto}}
+
+/* Botões base e componentes compartilhados (dashboard, calendário) */
+button{background:transparent;color:inherit}
+.alternador{display:inline-flex;border:1px solid var(--linha);border-radius:var(--raio);overflow:hidden}
+.alternador button{background:var(--superficie);color:var(--tinta-2);border:0;padding:.4rem .8rem;cursor:pointer;font:inherit}
+.alternador button[aria-pressed=true]{background:var(--marca);color:var(--marca-tinta)}
+.link{background:none;border:0;padding:0;text-align:left;color:var(--tinta);cursor:pointer;font:inherit}
+.link:hover{color:var(--marca);text-decoration:underline}.link small{color:var(--tinta-2)}
