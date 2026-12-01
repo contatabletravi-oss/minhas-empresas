@@ -72,6 +72,6 @@ export async function montarPainel(el, { ws, aviso }) {
     .forEach(([id, k]) => { $(id).onchange = e => { f[k] = e.target.value; carregar(); }; });
   const alternar = m => { modo = m; $('v-empresa').setAttribute('aria-pressed', String(m === 'empresa')); $('v-lista').setAttribute('aria-pressed', String(m === 'lista')); desenhar(); };
   $('v-empresa').onclick = () => alternar('empresa'); $('v-lista').onclick = () => alternar('lista');
-  el.onclick = e => { const b = e.target.closest('[data-id]'); if (b && porId.get(b.dataset.id)) abrirDetalhes(porId.get(b.dataset.id), membros); };
+  el.onclick = e => { const b = e.target.closest('[data-id]'); if (b && porId.get(b.dataset.id)) abrirDetalhes(porId.get(b.dataset.id), membros, { workspaceId: ws.id, empresas, podeAnexar: ['administrador', 'contador', 'fiscal'].includes(ws.perfil) }); };
   await carregar();
 }

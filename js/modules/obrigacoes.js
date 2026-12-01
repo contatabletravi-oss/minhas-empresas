@@ -3,6 +3,7 @@ import { iniciarPagina } from './shell.js';
 import { listar, obter, concluir, cancelar, historico, empresasParaSelecao, membros as listarMembros } from '../services/obrigacoes.js';
 import { listarAtivos } from '../services/catalogo.js';
 import { abrirFormulario } from './obrigacao-form.js';
+import { abrirDetalhes } from './obrigacao-detalhes.js';
 import { dataBR, hojeISO, esc } from '../utils/formatacao.js';
 import { STATUS_OBRIGACAO, STATUS_FINAIS, CAMPOS_HIST, DEPARTAMENTOS } from '../utils/rotulos.js';
 
@@ -71,47 +72,15 @@ if (ctx) {
     empresaId: estado.empresa, aoSalvar: msg => { aviso(msg); carregar(); } });
   if (podeObrigacoes) $('nova').onclick = () => form(null);
 
-  // Formata o valor de um campo do histórico.
-  const valorHist = (campo, v) => {
-    if (v === null || v === undefined || v === '') return '—';
-    if (campo === 'status') return STATUS_OBRIGACAO[v] || v;
-    if (campo === 'responsavel_id') return emailDe(v);
-    if (campo === 'company_id') return empresas.find(e => e.id === v)?.razao_social || '—';
-    if (campo === 'obligation_type_id') return tipos.find(t => t.id === v)?.nome || '—';
-    if (campo === 'cancelada') return v ? 'Sim' : 'Não';
-    if (/^\d{4}-\d{2}-\d{2}$/.test(v)) return dataBR(v);
-    return String(v);
-  };
-  const descreverMudancas = h => {
-    if (h.operacao === 'INSERT') return 'Obrigação criada';
-    const mudou = Object.keys(CAMPOS_HIST).filter(c => JSON.stringify(h.dados_anteriores?.[c]) !== JSON.stringify(h.dados_novos?.[c]));
-    return mudou.length ? mudou.map(c => `${CAMPOS_HIST[c]}: ${esc(valorHist(c, h.dados_anteriores?.[c]))} → ${esc(valorHist(c, h.dados_novos?.[c]))}`).join('; ') : 'Atualização sem mudança relevante';
-  };
-
-  async function detalhes(id) {
-    const o = await obter(id); if (!o) return;
-    const hist = await historico(id);
-    const emp = empresas.find(e => e.id === o.company_id)?.razao_social, tipo = tipos.find(t => t.id === o.obligation_type_id)?.nome;
-    const d = (r, v) => `<div><dt>${r}</dt><dd>${v ? esc(v) : '—'}</dd></div>`;
-    const dlg = document.createElement('dialog'); dlg.className = 'modal';
-    dlg.innerHTML = `<h2>${esc(tipo || o.titulo || 'Obrigação')}</h2><dl class="dados">
-      ${d('Empresa', emp)}${d('Departamento', DEPARTAMENTOS[o.departamento])}${d('Competência', o.competencia ? dataBR(o.competencia).slice(3) : '')}
-      ${d('Vencimento', dataBR(o.data_vencimento))}${d('Situação', STATUS_OBRIGACAO[itensAtuais.find(i => i.id === id)?.status_efetivo || o.status])}
-      ${d('Responsável', o.responsavel_id ? emailDe(o.responsavel_id) : '')}${d('Transmissão', o.data_transmissao ? dataBR(o.data_transmissao) : '')}
-      ${d('Recibo', o.numero_recibo)}${d('Conclusão', o.data_conclusao ? dataBR(o.data_conclusao) : '')}${d('Observações', o.observacoes)}</dl>
-      <h2 style="margin-top:1rem">Histórico</h2>
-      ${hist.length ? `<ul class="diff">${hist.map(h => `<li>${new Date(h.created_at).toLocaleString('pt-BR')} — ${descreverMudancas(h)}${h.user_id ? ' (' + esc(emailDe(h.user_id)) + ')' : ''}</li>`).join('')}</ul>` : '<p class="vazio">Sem registros.</p>'}
-      <div class="acoes" style="margin-top:1rem"><button class="btn" id="fechar">Fechar</button></div>`;
-    document.body.append(dlg); dlg.showModal();
-    const fechar = () => { dlg.close(); dlg.remove(); };
-    dlg.querySelector('#fechar').onclick = fechar; dlg.addEventListener('cancel', () => setTimeout(() => dlg.remove()));
-  }
-
   $('linhas').onclick = async ev => {
     const b = ev.target.closest('[data-acao]'); if (!b) return;
     const { acao, id } = b.dataset; b.disabled = true;
     try {
-      if (acao === 'detalhes') await detalhes(id);
+      if (acao === 'detalhes') {
+        const lin = itensAtuais.find(i => i.id === id), reg = await obter(id);
+        await abrirDetalhes({ ...reg, status_efetivo: lin?.status_efetivo || reg.status, razao_social: lin?.empresa?.razao_social, tipo_nome: lin?.tipo?.nome },
+          membros, { workspaceId: ws.id, empresas, podeAnexar: podeObrigacoes });
+      }
       else if (acao === 'editar') form(await obter(id));
       else if (acao === 'concluir') { if (confirm('Marcar esta obrigação como concluída hoje?')) { await concluir(id); aviso('Obrigação concluída.'); carregar(); } }
       else if (acao === 'cancelar') { if (confirm('Cancelar esta obrigação? O registro e o histórico são mantidos, mas ela deixa de aparecer nas listas.')) { await cancelar(id); aviso('Obrigação cancelada.'); carregar(); } }

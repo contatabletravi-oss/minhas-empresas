@@ -28,7 +28,7 @@ export function abrirFormulario({ workspaceId, obrigacao = null, empresas, tipos
       <label class="campo">Data de conclusão<input name="data_conclusao" type="date" value="${esc(o.data_conclusao)}"></label>
       <label class="campo c3">Observações<textarea name="observacoes" rows="3">${esc(o.observacoes)}</textarea></label>
     </div>
-    <p class="nota">Anexos e comprovantes serão adicionados na Etapa 6.</p>
+    <p class="nota">Para anexar comprovantes, abra os detalhes da obrigação (botão “Anexar documento”) ou use a página Documentos.</p>
     <p class="erro" id="f-erro" role="alert"></p>
     <div class="acoes"><button type="button" class="btn" id="f-cancelar">Cancelar</button>
       <button class="btn btn-primario" id="f-salvar">Salvar</button></div></form>`;

@@ -1,9 +1,12 @@
 // Janela de detalhes de uma obrigação (somente leitura) com histórico.
 import { historico } from '../services/obrigacoes.js';
+import { porObrigacao, baixar } from '../services/documentos.js';
+import { abrirUpload } from './documento-upload.js';
 import { dataBR, esc } from '../utils/formatacao.js';
-import { STATUS_OBRIGACAO, CAMPOS_HIST, DEPARTAMENTOS } from '../utils/rotulos.js';
+import { STATUS_OBRIGACAO, CAMPOS_HIST, DEPARTAMENTOS, TIPOS_DOCUMENTO } from '../utils/rotulos.js';
 
-export async function abrirDetalhes(o, membros = []) {
+// opts: { workspaceId, empresas, podeAnexar } habilita o envio de documentos nesta obrigação.
+export async function abrirDetalhes(o, membros = [], opts = {}) {
   const emailDe = id => membros.find(m => m.user_id === id)?.email || '—';
   const valor = (c, v) => {
     if (v === null || v === undefined || v === '') return '—';
@@ -27,11 +30,25 @@ export async function abrirDetalhes(o, membros = []) {
     ${d('Situação', STATUS_OBRIGACAO[o.status_efetivo] || o.status_efetivo)}${d('Responsável', o.responsavel_id ? emailDe(o.responsavel_id) : '')}
     ${d('Transmissão', o.data_transmissao ? dataBR(o.data_transmissao) : '')}${d('Recibo', o.numero_recibo)}
     ${d('Conclusão', o.data_conclusao ? dataBR(o.data_conclusao) : '')}${d('Observações', o.observacoes)}</dl>
+    <h2 style="margin-top:1rem">Documentos anexados</h2><div id="docs"><p class="vazio">Carregando…</p></div>
+    ${opts.podeAnexar ? '<div class="acoes" style="justify-content:flex-start;margin-top:.5rem"><button class="btn btn-mini" id="anexar">Anexar documento</button></div>' : ''}
     <h2 style="margin-top:1rem">Histórico</h2><div id="hist"><p class="vazio">Carregando…</p></div>
     <div class="acoes" style="margin-top:1rem"><a class="btn" href="/pages/obrigacoes">Abrir em Obrigações</a><button class="btn" id="fechar">Fechar</button></div>`;
   document.body.append(dlg); dlg.showModal();
   const fechar = () => { dlg.close(); dlg.remove(); };
   dlg.querySelector('#fechar').onclick = fechar; dlg.addEventListener('cancel', () => setTimeout(() => dlg.remove()));
+  async function carregarDocs() {
+    const el = dlg.querySelector('#docs');
+    try {
+      const docs = await porObrigacao(o.id);
+      el.innerHTML = docs.length ? `<ul class="diff">${docs.map(d => `<li>${esc(d.nome)} <small>(${esc(TIPOS_DOCUMENTO[d.tipo] || d.tipo)})</small> <button class="btn btn-mini" data-doc="${d.id}">Baixar</button></li>`).join('')}</ul>` : '<p class="vazio">Nenhum documento anexado.</p>';
+      el.querySelectorAll('[data-doc]').forEach(b => { b.onclick = async () => { b.disabled = true; try { await baixar(docs.find(d => d.id === b.dataset.doc)); } catch (err) { el.insertAdjacentHTML('beforeend', `<p class="erro">${esc(err.message)}</p>`); } b.disabled = false; }; });
+    } catch (err) { el.innerHTML = `<p class="erro">Não foi possível carregar os documentos: ${esc(err.message)}</p>`; }
+  }
+  carregarDocs();
+  const anexar = dlg.querySelector('#anexar');
+  if (anexar) anexar.onclick = () => abrirUpload({ workspaceId: opts.workspaceId, empresas: opts.empresas || [],
+    prefill: { company_id: o.company_id, obligation_id: o.id, competencia: o.competencia ? o.competencia.slice(0, 7) : '' }, aoSalvar: carregarDocs });
   try {
     const hist = await historico(o.id);
     dlg.querySelector('#hist').innerHTML = hist.length

@@ -25,3 +25,13 @@ export const CAMPOS_HIST = {
 };
 export const UFS = ['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO'];
 export const sim = v => v === true ? 'Sim' : v === false ? 'Não' : '—';
+
+export const TIPOS_DOCUMENTO = {
+  guia: 'Guia de imposto', comprovante_pagamento: 'Comprovante de pagamento', recibo_transmissao: 'Recibo de transmissão',
+  declaracao: 'Declaração', relatorio: 'Relatório', documento_cliente: 'Documento do cliente', outro: 'Outro'
+};
+export const STATUS_GUIA = {
+  a_apurar: 'A apurar', apurado: 'Apurado', guia_emitida: 'Guia emitida', aguardando_pagamento: 'Aguardando pagamento',
+  pago: 'Pago', vencido: 'Vencido', cancelado: 'Cancelado'
+};
+export const STATUS_GUIA_EDITAVEIS = Object.fromEntries(Object.entries(STATUS_GUIA).filter(([k]) => k !== 'vencido'));

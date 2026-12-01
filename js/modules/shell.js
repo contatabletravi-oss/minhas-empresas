@@ -6,7 +6,7 @@ const MENU = [
   ['/', 'Dashboard', '▤'], ['/pages/empresas', 'Empresas', '▣'],
   ['/pages/obrigacoes', 'Obrigações', '☑'], ['/pages/catalogo', 'Catálogo', '☰'], ['/pages/automacao', 'Automação', '⟳'],
   ['/pages/calendario', 'Calendário', '▥'], [null, 'Tarefas', '✓', 8],
-  [null, 'Impostos e guias', '▤', 6], [null, 'Documentos', '▢', 6], [null, 'Relatórios', '▧', 7]
+  ['/pages/guias', 'Impostos e guias', '▤'], ['/pages/documentos', 'Documentos', '▢'], [null, 'Relatórios', '▧', 7]
 ];
 
 export async function iniciarPagina(atual) {

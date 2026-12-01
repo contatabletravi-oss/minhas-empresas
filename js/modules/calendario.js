@@ -99,7 +99,7 @@ if (ctx) {
   const mudarVista = v => { estado.vista = v; document.querySelectorAll('[data-vista]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.vista === v))); carregar(); };
   document.querySelectorAll('[data-vista]').forEach(b => { b.onclick = () => mudarVista(b.dataset.vista); });
   $('area').onclick = e => {
-    const c = e.target.closest('[data-id]'); if (c && porId.get(c.dataset.id)) return abrirDetalhes(porId.get(c.dataset.id), membros);
+    const c = e.target.closest('[data-id]'); if (c && porId.get(c.dataset.id)) return abrirDetalhes(porId.get(c.dataset.id), membros, { workspaceId: ws.id, empresas, podeAnexar: ['administrador', 'contador', 'fiscal'].includes(ws.perfil) });
     const d = e.target.closest('[data-dia]'); if (d) { estado.ref = d.dataset.dia; mudarVista('dia'); }
   };
   carregar();
