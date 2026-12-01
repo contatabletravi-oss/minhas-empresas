@@ -1,0 +1,20 @@
+.cal-barra{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-bottom:.75rem}
+.cal-barra h2{margin:0 .5rem;font-size:1.15rem;min-width:11rem}
+.cal-mes{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--linha);border-left:1px solid var(--linha);background:var(--superficie)}
+.cal-cab{padding:.4rem;font-size:.8rem;color:var(--tinta-2);text-align:center;border-right:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+.cal-dia{min-height:104px;padding:.3rem;border-right:1px solid var(--linha);border-bottom:1px solid var(--linha);overflow:hidden}
+.cal-dia.fora{background:var(--papel);opacity:.6}.cal-dia.hoje{outline:2px solid var(--marca);outline-offset:-2px}
+.cal-num{font-size:.8rem;color:var(--tinta-2);background:none;border:0;cursor:pointer;padding:0;margin-bottom:.2rem}
+.chip{display:block;width:100%;text-align:left;border:1px solid var(--linha);border-left-width:4px;border-radius:4px;background:var(--superficie);color:var(--tinta);
+  padding:.1rem .35rem;margin-bottom:.2rem;font:inherit;font-size:.75rem;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip:hover{background:var(--papel)}
+.v-pendente{border-left-color:var(--tinta-2)}.v-andamento{border-left-color:#3b6fd4}.v-proxima{border-left-color:var(--alerta)}
+.v-atrasada{border-left-color:var(--critico)}.v-concluida{border-left-color:var(--ok)}.v-dispensada{border-left-color:var(--linha);opacity:.7}
+.mais{background:none;border:0;color:var(--marca);cursor:pointer;font-size:.75rem;padding:0}
+.cal-semana{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.5rem}
+.cal-semana .col{background:var(--superficie);border:1px solid var(--linha);border-radius:var(--raio);padding:.5rem;min-height:180px}
+.cal-semana h3{font-size:.85rem;margin:0 0 .4rem}.cal-semana .hoje h3{color:var(--marca)}
+.legenda{display:flex;gap:1rem;flex-wrap:wrap;font-size:.8rem;color:var(--tinta-2);margin:.75rem 0}
+.legenda span::before{content:'';display:inline-block;width:.7rem;height:.7rem;border-radius:2px;margin-right:.35rem;background:currentColor;vertical-align:-1px}
+.legenda .l-pendente{color:var(--tinta-2)}.legenda .l-andamento{color:#3b6fd4}.legenda .l-proxima{color:var(--alerta)}.legenda .l-atrasada{color:var(--critico)}.legenda .l-concluida{color:var(--ok)}
+@media(max-width:720px){.cal-semana{grid-template-columns:1fr}.cal-dia{min-height:64px}}

@@ -5,6 +5,9 @@
 <title>Dashboard — Central Contábil</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="css/global.css">
+<link rel="stylesheet" href="css/componentes.css">
+<link rel="stylesheet" href="css/obrigacoes.css">
+<link rel="stylesheet" href="css/dashboard.css">
 </head>
 <body>
 <div class="app">
@@ -16,7 +19,7 @@
       <a href="/pages/obrigacoes">☑ <span class="txt">Obrigações</span></a>
       <a href="/pages/catalogo">☰ <span class="txt">Catálogo</span></a>
       <a href="/pages/automacao">⟳ <span class="txt">Automação</span></a>
-      <span class="item" title="Disponível na Etapa 5">▥ <span class="txt">Calendário</span><em>Etapa 5</em></span>
+      <a href="/pages/calendario">▥ <span class="txt">Calendário</span></a>
       <span class="item" title="Disponível na Etapa 8">✓ <span class="txt">Tarefas</span><em>Etapa 8</em></span>
       <span class="item" title="Disponível na Etapa 6">▤ <span class="txt">Impostos e guias</span><em>Etapa 6</em></span>
       <span class="item" title="Disponível na Etapa 6">▢ <span class="txt">Documentos</span><em>Etapa 6</em></span>
@@ -34,6 +37,7 @@
     <h1>Dashboard</h1><p style="color:var(--tinta-2);margin:0">O que vence e o que precisa de atenção.</p>
     <div class="indicadores" id="indicadores" aria-live="polite"></div>
     <div id="vazio"></div>
+    <div id="painel"></div>
   </main>
 </div>
 <div id="avisos"></div>
@@ -52,6 +56,7 @@
 import { exigirSessao, obterWorkspace, criarWorkspace, sair } from './js/modules/autenticacao.js';
 import { iniciarLayout, aplicarPreferenciasLocais, aviso } from './js/modules/layout.js';
 import { carregarIndicadores } from './js/modules/dashboard.js';
+import { montarPainel } from './js/modules/dashboard-painel.js';
 
 aplicarPreferenciasLocais();
 const user = await exigirSessao();
@@ -78,6 +83,7 @@ if (user) {
       if (itens.find(i => i.id === 'empresas').valor === 0)
         document.getElementById('vazio').innerHTML = '<div class="vazio">Nenhuma empresa cadastrada ainda. <a href="/pages/empresas">Cadastre a primeira empresa</a>.</div>';
     } catch (e) { aviso('Não foi possível carregar os indicadores: ' + e.message, 'erro'); }
+    montarPainel(document.getElementById('painel'), { ws, aviso }).catch(e => { console.error(e); aviso('Não foi possível montar o painel: ' + e.message, 'erro'); });
   }
 }
 </script>
