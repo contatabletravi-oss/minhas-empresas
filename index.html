@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard — Central Contábil</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="css/global.css">
+</head>
+<body>
+<div class="app">
+  <aside class="lateral">
+    <div class="marca">▦ <span class="txt">Central Contábil</span></div>
+    <nav class="nav" aria-label="Principal">
+      <a href="/" aria-current="page">▤ <span class="txt">Dashboard</span></a>
+      <a href="/pages/empresas">▣ <span class="txt">Empresas</span></a>
+      <span class="item" title="Disponível na Etapa 3">☑ <span class="txt">Obrigações</span><em>Etapa 3</em></span>
+      <span class="item" title="Disponível na Etapa 5">▥ <span class="txt">Calendário</span><em>Etapa 5</em></span>
+      <span class="item" title="Disponível na Etapa 8">✓ <span class="txt">Tarefas</span><em>Etapa 8</em></span>
+      <span class="item" title="Disponível na Etapa 6">▤ <span class="txt">Impostos e guias</span><em>Etapa 6</em></span>
+      <span class="item" title="Disponível na Etapa 6">▢ <span class="txt">Documentos</span><em>Etapa 6</em></span>
+      <span class="item" title="Disponível na Etapa 7">▧ <span class="txt">Relatórios</span><em>Etapa 7</em></span>
+    </nav>
+  </aside>
+  <header class="topo">
+    <button class="btn" id="btn-menu" aria-label="Recolher ou expandir menu">☰</button>
+    <strong id="workspace-nome"></strong><span class="espaco"></span>
+    <small id="usuario-email"></small>
+    <button class="btn" id="btn-tema">Tema</button>
+    <button class="btn" id="btn-sair">Sair</button>
+  </header>
+  <main id="conteudo">
+    <h1>Dashboard</h1><p style="color:var(--tinta-2);margin:0">O que vence e o que precisa de atenção.</p>
+    <div class="indicadores" id="indicadores" aria-live="polite"></div>
+    <div id="vazio"></div>
+  </main>
+</div>
+<div id="avisos"></div>
+
+<template id="tpl-onboarding">
+  <div class="login"><form class="login-caixa" id="form-ws">
+    <h1>Crie seu ambiente de trabalho</h1>
+    <p class="sub">Dê um nome ao escritório. Você será o administrador.</p>
+    <label class="campo">Nome do escritório<input id="ws-nome" required minlength="2"></label>
+    <p class="erro" id="ws-erro" role="alert"></p>
+    <button class="btn btn-primario" style="width:100%">Criar ambiente</button>
+  </form></div>
+</template>
+
+<script type="module">
+import { exigirSessao, obterWorkspace, criarWorkspace, sair } from './js/modules/autenticacao.js';
+import { iniciarLayout, aplicarPreferenciasLocais, aviso } from './js/modules/layout.js';
+import { carregarIndicadores } from './js/modules/dashboard.js';
+
+aplicarPreferenciasLocais();
+const user = await exigirSessao();
+if (user) {
+  document.getElementById('btn-sair').onclick = sair;
+  let ws, falhou = false;
+  try { ws = await obterWorkspace(); } catch (e) { falhou = true; console.error(e); aviso('Erro ao carregar o ambiente: ' + e.message, 'erro'); }
+  if (falhou) {
+    document.getElementById('conteudo').insertAdjacentHTML('beforeend', '<p class="erro">Não foi possível carregar o ambiente. Abra o console (F12) para ver o erro.</p>');
+  } else if (!ws) {                // primeiro acesso: cria o workspace
+    const tpl = document.getElementById('tpl-onboarding').content.cloneNode(true);
+    document.body.replaceChildren(tpl);
+    document.getElementById('form-ws').onsubmit = async e => {
+      e.preventDefault();
+      try { await criarWorkspace(document.getElementById('ws-nome').value); location.reload(); }
+      catch (err) { document.getElementById('ws-erro').textContent = err.message; }
+    };
+  } else {
+    iniciarLayout(user, ws);
+    try {
+      const itens = await carregarIndicadores();
+      document.getElementById('indicadores').innerHTML = itens.map(i =>
+        `<div class="ind ${i.critico ? 'critico' : i.alerta ? 'alerta' : ''}"><div class="n">${i.valor}</div><div class="r">${i.rotulo}</div></div>`).join('');
+      if (itens.find(i => i.id === 'empresas').valor === 0)
+        document.getElementById('vazio').innerHTML = '<div class="vazio">Nenhuma empresa cadastrada ainda. <a href="/pages/empresas">Cadastre a primeira empresa</a>.</div>';
+    } catch (e) { aviso('Não foi possível carregar os indicadores: ' + e.message, 'erro'); }
+  }
+}
+</script>
+</body></html>

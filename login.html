@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Entrar — Central Contábil</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="css/global.css">
+</head>
+<body>
+<div class="login"><form class="login-caixa" id="form" novalidate>
+  <h1 id="titulo">Entrar</h1>
+  <p class="sub">Central Contábil — obrigações fiscais sob controle.</p>
+  <label class="campo">E-mail<input id="email" type="email" autocomplete="email" required></label>
+  <label class="campo">Senha<input id="senha" type="password" autocomplete="current-password" minlength="6" required></label>
+  <p class="erro" id="erro" role="alert"></p>
+  <button class="btn btn-primario" id="enviar" style="width:100%">Entrar</button>
+  <button type="button" class="alternar" id="alternar">Criar uma conta</button>
+</form></div>
+<script type="module">
+import { entrar, cadastrar } from './js/modules/autenticacao.js';
+import { supabase } from './js/config/supabase.js';
+const $ = id => document.getElementById(id); let modoCadastro = false;
+supabase.auth.getSession().then(({ data }) => { if (data.session) location.href = '/'; });
+$('alternar').onclick = () => {
+  modoCadastro = !modoCadastro;
+  $('titulo').textContent = $('enviar').textContent = modoCadastro ? 'Criar conta' : 'Entrar';
+  $('alternar').textContent = modoCadastro ? 'Já tenho conta' : 'Criar uma conta'; $('erro').textContent = '';
+};
+$('form').onsubmit = async e => {
+  e.preventDefault(); $('erro').textContent = ''; $('enviar').disabled = true;
+  try {
+    if (modoCadastro) {
+      const { precisaConfirmar } = await cadastrar($('email').value.trim(), $('senha').value);
+      if (precisaConfirmar) { $('erro').style.color = 'var(--ok)'; $('erro').textContent = 'Conta criada. Confirme o e-mail enviado e depois entre.'; return; }
+    } else await entrar($('email').value.trim(), $('senha').value);
+    location.href = '/';
+  } catch (err) { $('erro').style.color = ''; $('erro').textContent = err.message; }
+  finally { $('enviar').disabled = false; }
+};
+</script>
+</body></html>
