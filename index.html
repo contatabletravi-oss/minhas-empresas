@@ -20,11 +20,12 @@
       <a href="/pages/catalogo">☰ <span class="txt">Catálogo</span></a>
       <a href="/pages/automacao">⟳ <span class="txt">Automação</span></a>
       <a href="/pages/calendario">▥ <span class="txt">Calendário</span></a>
-      <span class="item" title="Disponível na Etapa 8">✓ <span class="txt">Tarefas</span><em>Etapa 8</em></span>
+      <a href="/pages/tarefas">✓ <span class="txt">Tarefas</span></a>
       <a href="/pages/guias">▤ <span class="txt">Impostos e guias</span></a>
       <a href="/pages/documentos">▢ <span class="txt">Documentos</span></a>
       <a href="/pages/relatorios">▧ <span class="txt">Relatórios</span></a>
       <a href="/pages/notificacoes">🔔 <span class="txt">Notificações</span></a>
+      <a href="/pages/equipe">☻ <span class="txt">Equipe</span></a>
     </nav>
   </aside>
   <header class="topo">
@@ -59,6 +60,8 @@ import { iniciarLayout, aplicarPreferenciasLocais, aviso } from './js/modules/la
 import { carregarIndicadores } from './js/modules/dashboard.js';
 import { montarPainel } from './js/modules/dashboard-painel.js';
 import { iniciarSino } from './js/modules/sino.js';
+import { iniciarSeletor } from './js/modules/workspaces.js';
+import { mostrarOnboarding } from './js/modules/onboarding.js';
 
 aplicarPreferenciasLocais();
 const user = await exigirSessao();
@@ -68,17 +71,12 @@ if (user) {
   try { ws = await obterWorkspace(); } catch (e) { falhou = true; console.error(e); aviso('Erro ao carregar o ambiente: ' + e.message, 'erro'); }
   if (falhou) {
     document.getElementById('conteudo').insertAdjacentHTML('beforeend', '<p class="erro">Não foi possível carregar o ambiente. Abra o console (F12) para ver o erro.</p>');
-  } else if (!ws) {                // primeiro acesso: cria o workspace
-    const tpl = document.getElementById('tpl-onboarding').content.cloneNode(true);
-    document.body.replaceChildren(tpl);
-    document.getElementById('form-ws').onsubmit = async e => {
-      e.preventDefault();
-      try { await criarWorkspace(document.getElementById('ws-nome').value); location.reload(); }
-      catch (err) { document.getElementById('ws-erro').textContent = err.message; }
-    };
+  } else if (!ws) {                // primeiro acesso: aceitar convite ou criar o ambiente
+    await mostrarOnboarding();
   } else {
     iniciarLayout(user, ws);
     iniciarSino();
+    iniciarSeletor(ws);
     try {
       const itens = await carregarIndicadores();
       document.getElementById('indicadores').innerHTML = itens.map(i =>

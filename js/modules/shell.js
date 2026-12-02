@@ -2,12 +2,13 @@
 import { exigirSessao, obterWorkspace, sair } from './autenticacao.js';
 import { iniciarLayout, aplicarPreferenciasLocais, aviso } from './layout.js';
 import { iniciarSino } from './sino.js';
+import { iniciarSeletor } from './workspaces.js';
 
 const MENU = [
   ['/', 'Dashboard', '▤'], ['/pages/empresas', 'Empresas', '▣'],
   ['/pages/obrigacoes', 'Obrigações', '☑'], ['/pages/catalogo', 'Catálogo', '☰'], ['/pages/automacao', 'Automação', '⟳'],
-  ['/pages/calendario', 'Calendário', '▥'], [null, 'Tarefas', '✓', 8],
-  ['/pages/guias', 'Impostos e guias', '▤'], ['/pages/documentos', 'Documentos', '▢'], ['/pages/relatorios', 'Relatórios', '▧'], ['/pages/notificacoes', 'Notificações', '🔔']
+  ['/pages/calendario', 'Calendário', '▥'], ['/pages/tarefas', 'Tarefas', '✓'],
+  ['/pages/guias', 'Impostos e guias', '▤'], ['/pages/documentos', 'Documentos', '▢'], ['/pages/relatorios', 'Relatórios', '▧'], ['/pages/notificacoes', 'Notificações', '🔔'], ['/pages/equipe', 'Equipe', '☻']
 ];
 
 export async function iniciarPagina(atual) {
@@ -34,6 +35,7 @@ export async function iniciarPagina(atual) {
   document.getElementById('btn-sair').onclick = sair;
   iniciarLayout(user, ws);
   iniciarSino();
+  iniciarSeletor(ws);
   // Os botões só aparecem para quem pode usar; o RLS reforça no banco.
   return {
     user, ws, main: document.getElementById('conteudo'), aviso,

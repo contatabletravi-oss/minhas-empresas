@@ -16,9 +16,15 @@ async function contarGuias(filtro) {
   return error ? null : (count ?? 0);
 }
 
+// Tarefas abertas (gestores veem as do ambiente; auxiliares, as suas — política do banco).
+async function contarTarefas() {
+  const { count, error } = await supabase.from('tasks').select('id', { count: 'exact', head: true }).in('status', ['pendente', 'em_andamento']);
+  return error ? null : (count ?? 0);
+}
+
 export async function carregarIndicadores() {
   const hoje = hojeISO(), em7 = somarDias(hoje, 7), mes = hoje.slice(0, 8) + '01';
-  const [vencemHoje, proximos7, atrasadas, pendentes, andamento, concluidasMes, empresas, guiasAbertas, guiasVencidas] = await Promise.all([
+  const [vencemHoje, proximos7, atrasadas, pendentes, andamento, concluidasMes, empresas, guiasAbertas, guiasVencidas, tarefasAbertas] = await Promise.all([
     contar(q => q.eq('data_vencimento', hoje).not('status_efetivo', 'in', FINAIS)),
     contar(q => q.gt('data_vencimento', hoje).lte('data_vencimento', em7).not('status_efetivo', 'in', FINAIS)),
     contar(q => q.eq('status_efetivo', 'atrasada')),
@@ -28,7 +34,8 @@ export async function carregarIndicadores() {
     supabase.from('companies').select('id', { count: 'exact', head: true }).eq('ativa', true)
       .then(r => { if (r.error) throw r.error; return r.count ?? 0; }),
     contarGuias(q => q.not('status_efetivo', 'in', '(pago,cancelado)')),
-    contarGuias(q => q.eq('status_efetivo', 'vencido'))
+    contarGuias(q => q.eq('status_efetivo', 'vencido')),
+    contarTarefas()
   ]);
   const itens = [
     { id: 'hoje', rotulo: 'Vencem hoje', valor: vencemHoje, alerta: vencemHoje > 0 },
@@ -41,5 +48,6 @@ export async function carregarIndicadores() {
   ];
   if (guiasAbertas !== null) itens.push({ id: 'guias', rotulo: 'Guias a pagar', valor: guiasAbertas, alerta: guiasAbertas > 0 });
   if (guiasVencidas !== null) itens.push({ id: 'guias-vencidas', rotulo: 'Guias vencidas', valor: guiasVencidas, critico: guiasVencidas > 0 });
+  if (tarefasAbertas !== null) itens.push({ id: 'tarefas', rotulo: 'Tarefas em aberto', valor: tarefasAbertas });
   return itens;
 }

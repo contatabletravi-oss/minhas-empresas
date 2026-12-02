@@ -35,3 +35,17 @@ export const STATUS_GUIA = {
   pago: 'Pago', vencido: 'Vencido', cancelado: 'Cancelado'
 };
 export const STATUS_GUIA_EDITAVEIS = Object.fromEntries(Object.entries(STATUS_GUIA).filter(([k]) => k !== 'vencido'));
+
+export const PERFIS = {
+  administrador: 'Administrador', contador: 'Contador', fiscal: 'Fiscal',
+  departamento_pessoal: 'Departamento Pessoal', auxiliar: 'Auxiliar'
+};
+export const PERFIS_DESCRICAO = {
+  administrador: 'Acesso total: gerencia a equipe, empresas, catálogo, regras, obrigações, guias, documentos (inclusive excluir), tarefas e relatórios.',
+  contador: 'Gerencia empresas, catálogo, regras, obrigações, guias, documentos e tarefas; consulta relatórios. Não gerencia a equipe nem exclui documentos.',
+  fiscal: 'Gerencia obrigações, guias, documentos e tarefas. Consulta empresas e catálogo.',
+  departamento_pessoal: 'Reservado para a futura expansão. Por enquanto, apenas consulta.',
+  auxiliar: 'Consulta empresas e obrigações. Vê e atualiza o andamento apenas das tarefas atribuídas a ele.'
+};
+export const PRIORIDADES = { baixa: 'Baixa', media: 'Média', alta: 'Alta', urgente: 'Urgente' };
+export const STATUS_TAREFA = { pendente: 'Pendente', em_andamento: 'Em andamento', concluida: 'Concluída', cancelada: 'Cancelada' };
