@@ -23,14 +23,15 @@
       <span class="item" title="Disponível na Etapa 8">✓ <span class="txt">Tarefas</span><em>Etapa 8</em></span>
       <a href="/pages/guias">▤ <span class="txt">Impostos e guias</span></a>
       <a href="/pages/documentos">▢ <span class="txt">Documentos</span></a>
-      <span class="item" title="Disponível na Etapa 7">▧ <span class="txt">Relatórios</span><em>Etapa 7</em></span>
+      <a href="/pages/relatorios">▧ <span class="txt">Relatórios</span></a>
+      <a href="/pages/notificacoes">🔔 <span class="txt">Notificações</span></a>
     </nav>
   </aside>
   <header class="topo">
     <button class="btn" id="btn-menu" aria-label="Recolher ou expandir menu">☰</button>
     <strong id="workspace-nome"></strong><span class="espaco"></span>
     <small id="usuario-email"></small>
-    <button class="btn" id="btn-tema">Tema</button>
+    <a class="btn" id="sino" href="/pages/notificacoes" aria-label="Notificações">🔔<span id="sino-n" hidden></span></a><button class="btn" id="btn-tema">Tema</button>
     <button class="btn" id="btn-sair">Sair</button>
   </header>
   <main id="conteudo">
@@ -57,6 +58,7 @@ import { exigirSessao, obterWorkspace, criarWorkspace, sair } from './js/modules
 import { iniciarLayout, aplicarPreferenciasLocais, aviso } from './js/modules/layout.js';
 import { carregarIndicadores } from './js/modules/dashboard.js';
 import { montarPainel } from './js/modules/dashboard-painel.js';
+import { iniciarSino } from './js/modules/sino.js';
 
 aplicarPreferenciasLocais();
 const user = await exigirSessao();
@@ -76,6 +78,7 @@ if (user) {
     };
   } else {
     iniciarLayout(user, ws);
+    iniciarSino();
     try {
       const itens = await carregarIndicadores();
       document.getElementById('indicadores').innerHTML = itens.map(i =>

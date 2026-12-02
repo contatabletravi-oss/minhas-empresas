@@ -8,3 +8,6 @@
 .marcas{display:flex;gap:1rem;flex-wrap:wrap}.marcas label{display:flex;gap:.4rem;align-items:center;font-size:.9rem}.marcas input{width:auto}
 .diff{margin:0;padding-left:1.1rem}.diff li{margin-bottom:.3rem}
 .nota{font-size:.85rem;color:var(--tinta-2);margin:.25rem 0 0}
+.notif{display:flex;justify-content:space-between;gap:1rem;align-items:flex-start;margin-bottom:.6rem}
+.notif.lida{opacity:.65}
+#sino{position:relative}#sino-n{background:var(--critico);color:#fff;border-radius:99px;font-size:.7rem;padding:0 .35rem;margin-left:.25rem}

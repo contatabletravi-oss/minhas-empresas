@@ -1,12 +1,13 @@
 // Estrutura comum das páginas internas: sessão, ambiente, menu e cabeçalho.
 import { exigirSessao, obterWorkspace, sair } from './autenticacao.js';
 import { iniciarLayout, aplicarPreferenciasLocais, aviso } from './layout.js';
+import { iniciarSino } from './sino.js';
 
 const MENU = [
   ['/', 'Dashboard', '▤'], ['/pages/empresas', 'Empresas', '▣'],
   ['/pages/obrigacoes', 'Obrigações', '☑'], ['/pages/catalogo', 'Catálogo', '☰'], ['/pages/automacao', 'Automação', '⟳'],
   ['/pages/calendario', 'Calendário', '▥'], [null, 'Tarefas', '✓', 8],
-  ['/pages/guias', 'Impostos e guias', '▤'], ['/pages/documentos', 'Documentos', '▢'], [null, 'Relatórios', '▧', 7]
+  ['/pages/guias', 'Impostos e guias', '▤'], ['/pages/documentos', 'Documentos', '▢'], ['/pages/relatorios', 'Relatórios', '▧'], ['/pages/notificacoes', 'Notificações', '🔔']
 ];
 
 export async function iniciarPagina(atual) {
@@ -26,12 +27,13 @@ export async function iniciarPagina(atual) {
     <header class="topo">
       <button class="btn" id="btn-menu" aria-label="Recolher ou expandir menu">☰</button>
       <strong id="workspace-nome"></strong><span class="espaco"></span><small id="usuario-email"></small>
-      <button class="btn" id="btn-tema">Tema</button><button class="btn" id="btn-sair">Sair</button>
+      <a class="btn" id="sino" href="/pages/notificacoes" aria-label="Notificações">🔔<span id="sino-n" hidden></span></a><button class="btn" id="btn-tema">Tema</button><button class="btn" id="btn-sair">Sair</button>
     </header>
     <main id="conteudo"></main>
   </div><div id="avisos"></div>`;
   document.getElementById('btn-sair').onclick = sair;
   iniciarLayout(user, ws);
+  iniciarSino();
   // Os botões só aparecem para quem pode usar; o RLS reforça no banco.
   return {
     user, ws, main: document.getElementById('conteudo'), aviso,
