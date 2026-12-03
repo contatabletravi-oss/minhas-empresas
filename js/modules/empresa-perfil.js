@@ -38,7 +38,7 @@ if (ctx) {
         <section class="cartao"><h2>Informações operacionais</h2><dl class="dados">
           ${dado('Possui funcionários', sim(e.possui_funcionarios))}${dado('Possui inscrição estadual', sim(e.possui_inscricao_estadual))}
           ${dado('Contribuinte do ICMS', sim(e.contribuinte_icms))}${dado('Operações interestaduais', sim(e.operacoes_interestaduais))}
-          ${dado('Retenções tributárias', sim(e.possui_retencoes))}${dado('Observações internas', e.observacoes)}</dl></section>
+          ${dado('Retenções tributárias', sim(e.possui_retencoes))}${dado('Acompanhar Fator R', sim(e.fator_r))}${dado('Observações internas', e.observacoes)}</dl></section>
         <section class="cartao"><h2>Obrigações vinculadas</h2>
           ${obrigacoes.length ? `<div class="rolagem"><table class="tabela"><thead><tr><th>Obrigação</th><th>Competência</th><th>Vencimento</th><th>Situação</th></tr></thead><tbody>
             ${obrigacoes.map(o => `<tr><td>${esc(o.obligation_types?.nome || o.titulo || 'Sem tipo')}</td>

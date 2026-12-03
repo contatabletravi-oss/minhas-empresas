@@ -20,7 +20,7 @@ if (ctx) {
 
   main.innerHTML = `
     <div class="cabecalho"><div><h1>Obrigações</h1><p class="sub" id="resumo"></p></div>
-      ${podeObrigacoes ? '<button class="btn btn-primario" id="nova">Nova obrigação</button>' : ''}</div>
+      ${podeObrigacoes ? '<div class="acoes"><a class="btn" href="/pages/importar#obrigacoes">Importar planilha</a><button class="btn btn-primario" id="nova">Nova obrigação</button></div>' : ''}</div>
     <div class="filtros">
       <label>Empresa<select id="f-empresa"><option value="">Todas</option>${empresas.map(e => `<option value="${e.id}">${esc(e.razao_social)}</option>`).join('')}</select></label>
       <label>Tipo<select id="f-tipo"><option value="">Todos</option>${tipos.map(t => `<option value="${t.id}">${esc(t.nome)}</option>`).join('')}</select></label>

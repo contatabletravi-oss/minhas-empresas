@@ -15,7 +15,7 @@ if (ctx) {
   try { [empresas, membros] = await Promise.all([empresasParaSelecao(), listarMembros(ws.id)]); } catch (err) { console.error(err); aviso('Não foi possível carregar empresas e equipe: ' + err.message, 'erro'); }
   const email = id => id ? (membros.find(m => m.user_id === id)?.email || '—') : 'Sem responsável';
 
-  main.innerHTML = `<div class="cabecalho"><div><h1>Tarefas</h1><p class="sub" id="resumo"></p></div>${gestor ? '<button class="btn btn-primario" id="nova">Nova tarefa</button>' : ''}</div>
+  main.innerHTML = `<div class="cabecalho"><div><h1>Tarefas</h1><p class="sub" id="resumo"></p></div>${gestor ? '<div class="acoes"><a class="btn" href="/pages/importar#tarefas">Importar planilha</a><button class="btn btn-primario" id="nova">Nova tarefa</button></div>' : ''}</div>
     <div class="filtros">
       ${gestor ? `<label>Responsável<select id="f-resp"><option value="">Todos</option><option value="minhas">Minhas tarefas</option><option value="nenhum">Sem responsável</option>${membros.map(m => `<option value="${m.user_id}">${esc(m.email)}</option>`).join('')}</select></label>
       <label>Empresa<select id="f-emp"><option value="">Todas</option>${empresas.map(e => `<option value="${e.id}">${esc(e.razao_social)}</option>`).join('')}</select></label>` : ''}

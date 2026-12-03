@@ -11,7 +11,7 @@ if (ctx) {
   const estado = { busca: '', regime: '', situacao: 'ativas', pagina: 0, tamanho: 25 };
   main.innerHTML = `
     <div class="cabecalho"><div><h1>Empresas</h1><p class="sub" id="resumo"></p></div>
-      ${podeEditar ? '<button class="btn btn-primario" id="nova">Nova empresa</button>' : ''}</div>
+      ${podeEditar ? '<div class="acoes"><a class="btn" href="/pages/importar#empresas">Importar planilha</a><button class="btn btn-primario" id="nova">Nova empresa</button></div>' : ''}</div>
     <div class="barra">
       <input type="search" id="busca" placeholder="Razão social, nome fantasia ou CNPJ" aria-label="Pesquisar">
       <select id="regime" aria-label="Regime tributário"><option value="">Todos os regimes</option>

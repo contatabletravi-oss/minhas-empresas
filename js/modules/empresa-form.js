@@ -44,6 +44,7 @@ export function abrirFormulario({ workspaceId, empresa = null, aoSalvar }) {
       <label class="campo">Contribuinte do ICMS?<select name="contribuinte_icms">${triOpcoes(e.contribuinte_icms)}</select></label>
       <label class="campo">Operações interestaduais?<select name="operacoes_interestaduais">${triOpcoes(e.operacoes_interestaduais)}</select></label>
       <label class="campo">Retenções tributárias?<select name="possui_retencoes">${triOpcoes(e.possui_retencoes)}</select></label>
+      <label class="campo">Acompanhar Fator R?<select name="fator_r"><option value="false">Não</option><option value="true" ${e.fator_r ? 'selected' : ''}>Sim</option></select></label>
       <label class="campo c3">Observações internas<textarea name="observacoes" rows="2">${esc(e.observacoes)}</textarea></label>
     </div></fieldset>
     <p class="erro" id="f-erro" role="alert"></p>
@@ -75,7 +76,7 @@ export function abrirFormulario({ workspaceId, empresa = null, aoSalvar }) {
       situacao_cadastral: txt('situacao_cadastral'), particularidades_tributarias: txt('particularidades_tributarias'),
       possui_funcionarios: tri(f.possui_funcionarios), possui_inscricao_estadual: tri(f.possui_inscricao_estadual),
       contribuinte_icms: tri(f.contribuinte_icms), operacoes_interestaduais: tri(f.operacoes_interestaduais),
-      possui_retencoes: tri(f.possui_retencoes), observacoes: txt('observacoes')
+      possui_retencoes: tri(f.possui_retencoes), fator_r: f.fator_r === 'true', observacoes: txt('observacoes')
     };
     btn.disabled = true;
     try {

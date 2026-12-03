@@ -8,7 +8,7 @@ const MENU = [
   ['/', 'Dashboard', '▤'], ['/pages/empresas', 'Empresas', '▣'],
   ['/pages/obrigacoes', 'Obrigações', '☑'], ['/pages/catalogo', 'Catálogo', '☰'], ['/pages/automacao', 'Automação', '⟳'],
   ['/pages/calendario', 'Calendário', '▥'], ['/pages/tarefas', 'Tarefas', '✓'],
-  ['/pages/guias', 'Impostos e guias', '▤'], ['/pages/documentos', 'Documentos', '▢'], ['/pages/relatorios', 'Relatórios', '▧'], ['/pages/notificacoes', 'Notificações', '🔔'], ['/pages/equipe', 'Equipe', '☻']
+  ['/pages/guias', 'Impostos e guias', '▤'], ['/pages/documentos', 'Documentos', '▢'], ['/pages/fator-r', 'Fator R', '％'], ['/pages/relatorios', 'Relatórios', '▧'], ['/pages/importar', 'Importar planilhas', '⇪'], ['/pages/notificacoes', 'Notificações', '🔔'], ['/pages/equipe', 'Equipe', '☻']
 ];
 
 export async function iniciarPagina(atual) {
