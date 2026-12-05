@@ -5,22 +5,27 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Entrar — Central Contábil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="css/global.css">
 </head>
 <body>
 <div class="login">
   <form class="login-caixa" id="form" novalidate>
-    <div style="display:flex;align-items:center;gap:.65rem;margin-bottom:1.25rem">
-      <span class="logo-icon" style="width:36px;height:36px;border-radius:9px;background:linear-gradient(135deg,var(--marca),#0f8a75);color:#fff;display:grid;place-items:center;font-weight:700;font-size:1.1rem;box-shadow:0 2px 8px rgba(13,107,92,.25)">C</span>
-      <strong style="color:var(--marca);font-size:1.1rem;letter-spacing:-.02em">Central Contábil</strong>
+    <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:1.35rem">
+      <span class="logo-icon" style="width:34px;height:34px;border-radius:8px;background:var(--marca);color:var(--marca-tinta);display:grid;place-items:center;font-weight:800;font-size:.95rem">C</span>
+      <strong style="font-size:1.05rem;letter-spacing:-.03em;color:var(--tinta)">Central Contábil</strong>
     </div>
     <h1 id="titulo">Entrar</h1>
-    <p class="sub">Obrigações fiscais sob controle. Gerencie empresas, prazos e a equipe em um só lugar.</p>
-    <label class="campo">E-mail<input id="email" type="email" autocomplete="email" required placeholder="voce@escritorio.com.br"></label>
-    <label class="campo">Senha<input id="senha" type="password" autocomplete="current-password" minlength="6" required placeholder="Mínimo 6 caracteres"></label>
+    <p class="sub">Gerencie empresas, prazos e a equipe do escritório em um só lugar.</p>
+    <label class="campo">E-mail
+      <input id="email" type="email" autocomplete="email" required placeholder="voce@escritorio.com.br">
+    </label>
+    <label class="campo">Senha
+      <input id="senha" type="password" autocomplete="current-password" minlength="6" required placeholder="Mínimo 6 caracteres">
+    </label>
     <p class="erro" id="erro" role="alert"></p>
-    <button class="btn btn-primario" id="enviar" style="width:100%;padding:.7rem">Entrar</button>
+    <button class="btn btn-primario" id="enviar" style="width:100%;padding:.65rem;margin-top:.15rem">Entrar</button>
     <button type="button" class="alternar" id="alternar">Criar uma conta</button>
   </form>
 </div>
