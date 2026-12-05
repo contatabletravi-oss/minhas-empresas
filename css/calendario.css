@@ -1,101 +1,85 @@
-/* =========================================================
-   Calendário unificado — obrigações + tarefas
-   ========================================================= */
+/* Calendário — obrigações e tarefas */
 
 .cal-barra {
   display: flex;
-  gap: 0.5rem;
+  gap: 0.4rem;
   align-items: center;
   flex-wrap: wrap;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.7rem;
 }
 .cal-barra h2 {
   margin: 0 0.5rem;
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   min-width: 11rem;
 }
 
-/* Month grid */
+/* Visão mensal */
 .cal-mes {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  border-top: 1px solid var(--linha);
-  border-left: 1px solid var(--linha);
+  border-top: 1px solid var(--linha-forte);
+  border-left: 1px solid var(--linha-forte);
   background: var(--superficie);
-  border-radius: var(--raio-lg);
-  overflow: hidden;
-  box-shadow: var(--elevacao);
 }
 .cal-cab {
-  padding: 0.45rem;
-  font-size: 0.78rem;
+  padding: 0.3rem;
+  font-size: 0.85rem;
   font-weight: 600;
-  color: var(--tinta-2);
   text-align: center;
-  border-right: 1px solid var(--linha);
-  border-bottom: 1px solid var(--linha);
-  background: var(--superficie-2);
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
+  border-right: 1px solid var(--linha-forte);
+  border-bottom: 1px solid var(--linha-forte);
+  background: var(--superficie-3);
 }
 .cal-dia {
-  min-height: 108px;
-  padding: 0.3rem;
-  border-right: 1px solid var(--linha);
-  border-bottom: 1px solid var(--linha);
+  min-height: 104px;
+  padding: 0.25rem;
+  border-right: 1px solid var(--linha-forte);
+  border-bottom: 1px solid var(--linha-forte);
   overflow: hidden;
-  transition: background var(--trans);
 }
-.cal-dia:hover { background: var(--superficie-2); }
 .cal-dia.fora {
-  background: var(--papel);
-  opacity: 0.55;
+  background: var(--superficie-2);
 }
+.cal-dia.fora .cal-num { color: var(--tinta-3); }
 .cal-dia.hoje {
-  outline: 2px solid var(--marca);
-  outline-offset: -2px;
   background: var(--marca-suave);
 }
+.cal-dia.hoje .cal-num {
+  background: var(--marca);
+  color: var(--marca-tinta);
+}
 .cal-num {
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--tinta-2);
+  font-size: 0.85rem;
+  color: var(--tinta);
   background: none;
   border: 0;
-  cursor: pointer;
-  padding: 0 0.15rem;
+  padding: 0 0.3rem;
   margin-bottom: 0.2rem;
-  border-radius: 4px;
+  border-radius: 2px;
 }
-.cal-num:hover { color: var(--marca); }
+.cal-num:hover { text-decoration: underline; }
 
-/* Event chips */
+/* Itens do dia */
 .chip {
   display: block;
   width: 100%;
   text-align: left;
   border: 1px solid var(--linha);
   border-left-width: 3px;
-  border-radius: 4px;
+  border-radius: 2px;
   background: var(--superficie);
   color: var(--tinta);
-  padding: 0.12rem 0.35rem;
-  margin-bottom: 0.2rem;
+  padding: 0.05rem 0.35rem;
+  margin-bottom: 0.15rem;
   font: inherit;
-  font-size: 0.72rem;
-  font-weight: 500;
-  cursor: pointer;
+  font-size: 0.8rem;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  transition: background var(--trans), transform 0.1s;
 }
-.chip:hover {
-  background: var(--papel);
-  transform: translateX(1px);
-}
+.chip:hover { background: var(--realce); }
 
-/* Status colors (left border) */
+/* A cor da borda esquerda indica a situação */
 .v-pendente { border-left-color: var(--tinta-3); }
 .v-andamento { border-left-color: var(--info); }
 .v-proxima { border-left-color: var(--alerta); }
@@ -103,7 +87,7 @@
 .v-concluida { border-left-color: var(--ok); }
 .v-dispensada { border-left-color: var(--linha); opacity: 0.7; }
 
-/* Type distinction */
+/* O fundo distingue tarefa de obrigação */
 .chip-tarefa {
   background: var(--info-bg);
   border-color: transparent;
@@ -114,53 +98,45 @@
 .chip-tarefa.v-atrasada { border-left-color: var(--critico); background: var(--critico-bg); }
 .chip-tarefa.v-concluida { border-left-color: var(--ok); background: var(--ok-bg); }
 
-.chip-obrigacao {
-  background: var(--superficie);
-}
+.chip-obrigacao { background: var(--superficie); }
 
 .mais {
   background: none;
   border: 0;
   color: var(--marca);
-  cursor: pointer;
-  font-size: 0.72rem;
-  font-weight: 600;
-  padding: 0.1rem 0;
+  font-size: 0.8rem;
+  padding: 0.05rem 0;
 }
+.mais:hover { text-decoration: underline; }
 
-/* Week view */
+/* Visão semanal */
 .cal-semana {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 0.5rem;
+  gap: 0.4rem;
 }
 .cal-semana .col {
   background: var(--superficie);
-  border: 1px solid var(--linha);
-  border-radius: var(--raio-lg);
-  padding: 0.55rem;
+  border: 1px solid var(--linha-forte);
+  padding: 0.45rem;
   min-height: 200px;
-  box-shadow: var(--elevacao);
 }
 .cal-semana h3 {
-  font-size: 0.85rem;
-  margin: 0 0 0.45rem;
+  font-size: 0.88rem;
+  margin: 0 0 0.4rem;
   color: var(--tinta-2);
 }
-.cal-semana .hoje {
-  outline: 2px solid var(--marca);
-  outline-offset: -1px;
-}
+.cal-semana .hoje { background: var(--marca-suave); }
 .cal-semana .hoje h3 { color: var(--marca); }
 
-/* Legend */
+/* Legenda */
 .legenda {
   display: flex;
-  gap: 0.85rem;
+  gap: 0.8rem;
   flex-wrap: wrap;
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   color: var(--tinta-2);
-  margin: 0.5rem 0 0.85rem;
+  margin: 0.4rem 0 0.8rem;
   align-items: center;
 }
 .legenda span {
@@ -171,9 +147,8 @@
 .legenda span::before {
   content: '';
   display: inline-block;
-  width: 0.65rem;
-  height: 0.65rem;
-  border-radius: 2px;
+  width: 0.7rem;
+  height: 0.7rem;
   background: currentColor;
   flex-shrink: 0;
 }
@@ -189,30 +164,6 @@
 .legenda .l-tarefa::before {
   background: var(--info-bg);
   border: 1px solid var(--info);
-}
-
-/* Filters on calendar page */
-.filtros {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.55rem;
-  margin-bottom: 1rem;
-  align-items: flex-end;
-}
-.filtros label {
-  display: grid;
-  gap: 0.2rem;
-  font-size: 0.78rem;
-  font-weight: 550;
-  color: var(--tinta-2);
-}
-.filtros select {
-  padding: 0.45rem 0.65rem;
-  border: 1px solid var(--linha);
-  border-radius: var(--raio);
-  background: var(--superficie);
-  min-height: 36px;
-  font-size: 0.9rem;
 }
 
 @media (max-width: 720px) {
