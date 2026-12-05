@@ -1,13 +1,230 @@
-/* Obrigações e catálogo */
-.filtros{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:.5rem;margin-bottom:1rem}
-.filtros label{display:grid;gap:.2rem;font-size:.8rem;color:var(--tinta-2)}
-.filtros input,.filtros select,.modal input,.modal select,.modal textarea{padding:.5rem .6rem;border:1px solid var(--linha);border-radius:var(--raio);background:var(--superficie);color:var(--tinta);font:inherit;width:100%}
-.badge.alerta{color:var(--alerta);border-color:var(--alerta)}
-.acoes-linha{display:flex;gap:.35rem;justify-content:flex-end;flex-wrap:wrap}
-.btn-mini{padding:.25rem .6rem;font-size:.85rem}
-.marcas{display:flex;gap:1rem;flex-wrap:wrap}.marcas label{display:flex;gap:.4rem;align-items:center;font-size:.9rem}.marcas input{width:auto}
-.diff{margin:0;padding-left:1.1rem}.diff li{margin-bottom:.3rem}
-.nota{font-size:.85rem;color:var(--tinta-2);margin:.25rem 0 0}
-.notif{display:flex;justify-content:space-between;gap:1rem;align-items:flex-start;margin-bottom:.6rem}
-.notif.lida{opacity:.65}
-#sino{position:relative}#sino-n{background:var(--critico);color:#fff;border-radius:99px;font-size:.7rem;padding:0 .35rem;margin-left:.25rem}
+/* =========================================================
+   Obrigações — filtros avançados + ações em lote
+   ========================================================= */
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 0.75rem;
+  align-items: flex-end;
+}
+.filtros label {
+  display: grid;
+  gap: 0.2rem;
+  font-size: 0.78rem;
+  font-weight: 550;
+  color: var(--tinta-2);
+}
+.filtros select,
+.filtros input[type="date"],
+.filtros input[type="month"],
+.filtros input[type="search"],
+.filtros input[type="text"] {
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  background: var(--superficie);
+  min-height: 36px;
+  font-size: 0.9rem;
+}
+.filtros input[type="search"],
+.filtros input[type="text"] {
+  min-width: 200px;
+}
+
+/* Status chips (quick filters) */
+.status-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 99px;
+  border: 1px solid var(--linha);
+  background: var(--superficie);
+  color: var(--tinta-2);
+  font-size: 0.82rem;
+  font-weight: 550;
+  cursor: pointer;
+  transition: background var(--trans), border-color var(--trans), color var(--trans);
+}
+.status-chip:hover {
+  background: var(--superficie-2);
+  border-color: var(--linha-forte);
+}
+.status-chip[aria-pressed="true"] {
+  background: var(--marca-suave);
+  border-color: var(--marca);
+  color: var(--marca);
+  font-weight: 650;
+}
+.status-chip .n {
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: var(--superficie-2);
+  padding: 0.05rem 0.4rem;
+  border-radius: 99px;
+  min-width: 1.4rem;
+  text-align: center;
+}
+.status-chip[aria-pressed="true"] .n {
+  background: var(--marca);
+  color: var(--marca-tinta);
+}
+.status-chip.critico[aria-pressed="true"] {
+  background: var(--critico-bg);
+  border-color: var(--critico);
+  color: var(--critico);
+}
+.status-chip.critico[aria-pressed="true"] .n {
+  background: var(--critico);
+  color: #fff;
+}
+
+/* Advanced filters panel */
+.filtros-avancados {
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-lg);
+  padding: 0.85rem 1rem;
+  margin-bottom: 1rem;
+  box-shadow: var(--elevacao);
+}
+.filtros-avancados[hidden] { display: none !important; }
+.filtros-avancados .grade-filtros {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 0.65rem 0.85rem;
+  align-items: end;
+}
+.filtros-avancados .acoes-filtro {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--linha);
+}
+
+/* Bulk action bar */
+.lote-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.65rem 0.9rem;
+  margin-bottom: 0.85rem;
+  background: var(--marca-suave);
+  border: 1px solid var(--marca);
+  border-radius: var(--raio-lg);
+  animation: slideIn 0.2s ease;
+}
+.lote-bar[hidden] { display: none !important; }
+.lote-bar strong {
+  font-size: 0.9rem;
+  color: var(--marca);
+  margin-right: 0.25rem;
+}
+.lote-bar select {
+  padding: 0.35rem 0.55rem;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  background: var(--superficie);
+  min-height: 34px;
+  font-size: 0.85rem;
+}
+.lote-bar .sep {
+  width: 1px;
+  height: 24px;
+  background: var(--linha-forte);
+  margin: 0 0.15rem;
+}
+
+/* Table extras */
+.tabela .chk-col {
+  width: 40px;
+  text-align: center !important;
+}
+.tabela input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: var(--marca);
+}
+.btn-mini {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.78rem;
+  border: 1px solid var(--linha);
+  background: var(--superficie);
+  border-radius: var(--raio);
+  cursor: pointer;
+  font: inherit;
+  color: var(--tinta);
+  margin-left: 0.2rem;
+}
+.btn-mini:hover {
+  background: var(--superficie-2);
+  border-color: var(--linha-forte);
+}
+.acoes-linha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+  justify-content: flex-end;
+}
+
+/* Competência badge */
+.comp-badge {
+  font-family: var(--fonte-mono, monospace);
+  font-size: 0.8rem;
+  color: var(--tinta-2);
+}
+
+/* Toggle advanced */
+.btn-filtros {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.btn-filtros .seta {
+  transition: transform var(--trans);
+  font-size: 0.7rem;
+}
+.btn-filtros[aria-expanded="true"] .seta {
+  transform: rotate(180deg);
+}
+
+/* Active filter tags */
+.tags-ativas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.75rem;
+  min-height: 0;
+}
+.tag-filtro {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.55rem;
+  background: var(--superficie-2);
+  border: 1px solid var(--linha);
+  border-radius: 99px;
+  font-size: 0.78rem;
+  color: var(--tinta-2);
+}
+.tag-filtro button {
+  background: none;
+  border: 0;
+  color: var(--tinta-3);
+  cursor: pointer;
+  padding: 0;
+  font-size: 0.85rem;
+  line-height: 1;
+}
+.tag-filtro button:hover { color: var(--critico); }
