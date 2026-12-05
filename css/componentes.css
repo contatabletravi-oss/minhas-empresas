@@ -1,53 +1,88 @@
-/* =========================================================
-   Central Contábil — Componentes reutilizáveis (v2)
-   ========================================================= */
+/* ============================================================
+   Central Contábil — Componentes v3
+   ============================================================ */
 
-/* ---------- Page header ---------- */
+/* Page header */
 .cabecalho {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   gap: 1rem;
   flex-wrap: wrap;
-  margin-bottom: 1.35rem;
+  margin-bottom: 1.25rem;
 }
-.cabecalho h1 { margin-bottom: 0.2rem; }
+.cabecalho h1 { margin-bottom: 0.15rem; }
 .sub {
   color: var(--tinta-2);
   margin: 0;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
+  line-height: 1.4;
 }
 .acoes {
   display: flex;
-  gap: 0.5rem;
+  gap: 0.45rem;
   justify-content: flex-end;
   flex-wrap: wrap;
+  align-items: center;
 }
 
-/* ---------- Filter bar ---------- */
+/* Filter / search bar */
 .barra {
   display: flex;
-  gap: 0.5rem;
+  gap: 0.45rem;
   flex-wrap: wrap;
-  margin-bottom: 1.15rem;
+  margin-bottom: 1rem;
   align-items: center;
 }
 .barra input,
 .barra select {
-  padding: 0.52rem 0.75rem;
+  padding: 0.48rem 0.7rem;
   border: 1px solid var(--linha);
   border-radius: var(--raio);
   background: var(--superficie);
-  min-height: 38px;
+  min-height: 36px;
 }
 .barra input[type="search"],
 .barra input:not([type]) {
   flex: 1;
-  min-width: 200px;
+  min-width: 180px;
 }
-.barra select { min-width: 140px; }
+.barra select { min-width: 130px; }
 
-/* ---------- Tables ---------- */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  align-items: flex-end;
+}
+.filtros label {
+  display: grid;
+  gap: 0.18rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--tinta-2);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.filtros select,
+.filtros input[type="date"],
+.filtros input[type="month"],
+.filtros input[type="search"],
+.filtros input[type="text"] {
+  padding: 0.42rem 0.6rem;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  background: var(--superficie);
+  min-height: 34px;
+  font-size: 0.875rem;
+  text-transform: none;
+  letter-spacing: normal;
+  font-weight: 400;
+  color: var(--tinta);
+}
+
+/* Tables */
 .rolagem {
   overflow-x: auto;
   border-radius: var(--raio-lg);
@@ -62,17 +97,17 @@
 }
 .tabela th,
 .tabela td {
-  padding: 0.75rem 1rem;
+  padding: 0.7rem 0.9rem;
   text-align: left;
   border-bottom: 1px solid var(--linha);
   vertical-align: middle;
 }
 .tabela th {
-  font-size: 0.78rem;
+  font-size: 0.7rem;
   color: var(--tinta-2);
-  font-weight: 600;
+  font-weight: 650;
   text-transform: uppercase;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.045em;
   background: var(--superficie-2);
   position: sticky;
   top: 0;
@@ -89,38 +124,36 @@
 }
 .tabela small {
   color: var(--tinta-2);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
 }
 .vazio-td {
   text-align: center !important;
   color: var(--tinta-2);
-  padding: 2.5rem 1rem !important;
+  padding: 2.25rem 1rem !important;
 }
 .acoes-td {
   text-align: right !important;
   white-space: nowrap;
 }
-.acoes-td .btn {
-  margin-left: 0.25rem;
-}
+.acoes-td .btn { margin-left: 0.2rem; }
 
-/* ---------- Badges ---------- */
+/* Badges */
 .badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
-  padding: 0.18rem 0.55rem;
-  border-radius: 99px;
-  font-size: 0.75rem;
-  font-weight: 600;
+  gap: 0.25rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 650;
   border: 1px solid transparent;
   line-height: 1.3;
   white-space: nowrap;
+  letter-spacing: 0.01em;
 }
 .badge.ok {
   color: var(--ok);
   background: var(--ok-bg);
-  border-color: transparent;
 }
 .badge.critico {
   color: var(--critico);
@@ -140,43 +173,43 @@
   background: var(--info-bg);
 }
 
-/* ---------- Pagination ---------- */
+/* Pagination */
 .paginacao {
   display: flex;
-  gap: 0.75rem;
+  gap: 0.65rem;
   align-items: center;
   justify-content: center;
-  margin-top: 1.15rem;
+  margin-top: 1rem;
   color: var(--tinta-2);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
 }
 
-/* ---------- Cards ---------- */
+/* Cards */
 .cartao {
   background: var(--superficie);
   border: 1px solid var(--linha);
   border-radius: var(--raio-lg);
-  padding: 1.15rem 1.35rem;
-  margin-bottom: 1rem;
+  padding: 1.05rem 1.2rem;
+  margin-bottom: 0.9rem;
   box-shadow: var(--elevacao);
 }
 .cartao h2 {
-  font-size: 1.05rem;
-  margin: 0 0 0.85rem;
+  font-size: 0.98rem;
+  margin: 0 0 0.75rem;
 }
 .dados {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 0.85rem 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 0.75rem 1.35rem;
   margin: 0;
 }
 .dados dt {
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   color: var(--tinta-2);
-  font-weight: 550;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.03em;
-  margin-bottom: 0.15rem;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.12rem;
 }
 .dados dd {
   margin: 0;
@@ -186,14 +219,14 @@
 
 .historico {
   margin: 0;
-  padding-left: 1.15rem;
+  padding-left: 1.1rem;
 }
 .historico li {
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.3rem;
   color: var(--tinta-2);
 }
 
-/* ---------- Modal ---------- */
+/* Modal */
 .modal {
   width: min(840px, 96vw);
   max-height: 92vh;
@@ -202,57 +235,54 @@
   padding: 0;
   background: var(--superficie);
   color: var(--tinta);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.16);
   overflow: hidden;
 }
 .modal::backdrop {
-  background: rgba(10, 18, 15, 0.5);
-  backdrop-filter: blur(3px);
+  background: rgba(10, 14, 12, 0.48);
+  backdrop-filter: blur(2px);
 }
 .modal-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 1.15rem 1.35rem;
+  padding: 1rem 1.2rem;
   border-bottom: 1px solid var(--linha);
 }
-.modal-header h2 {
-  font-size: 1.15rem;
-}
+.modal-header h2 { font-size: 1.05rem; }
 .modal-body {
-  padding: 1.25rem 1.35rem;
+  padding: 1.1rem 1.2rem;
   overflow-y: auto;
-  max-height: calc(92vh - 130px);
+  max-height: calc(92vh - 128px);
 }
 .modal-footer {
   display: flex;
   justify-content: flex-end;
-  gap: 0.5rem;
-  padding: 1rem 1.35rem;
+  gap: 0.45rem;
+  padding: 0.85rem 1.2rem;
   border-top: 1px solid var(--linha);
   background: var(--superficie-2);
 }
 .modal fieldset {
   border: 1px solid var(--linha);
   border-radius: var(--raio);
-  margin: 0 0 1rem;
-  padding: 0.85rem 1rem;
+  margin: 0 0 0.9rem;
+  padding: 0.75rem 0.9rem;
 }
 .modal legend {
-  padding: 0 0.4rem;
-  font-weight: 600;
-  font-size: 0.9rem;
+  padding: 0 0.35rem;
+  font-weight: 650;
+  font-size: 0.85rem;
 }
 
-/* Form grid */
 .grade {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 0 0.9rem;
+  gap: 0 0.8rem;
 }
 .grade .campo {
-  margin-bottom: 0.85rem;
-  font-size: 0.9rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.875rem;
 }
 .grade .c2 { grid-column: span 2; }
 .grade .c3 { grid-column: 1 / -1; }
@@ -262,7 +292,7 @@
   .grade .c2, .grade .c3 { grid-column: auto; }
 }
 
-/* ---------- Toggle / Alternador ---------- */
+/* Toggle */
 .alternador {
   display: inline-flex;
   border: 1px solid var(--linha);
@@ -274,10 +304,11 @@
   background: transparent;
   color: var(--tinta-2);
   border: 0;
-  padding: 0.4rem 0.85rem;
+  padding: 0.38rem 0.8rem;
   cursor: pointer;
   font: inherit;
-  font-weight: 500;
+  font-weight: 550;
+  font-size: 0.85rem;
   transition: background var(--trans), color var(--trans);
 }
 .alternador button[aria-pressed="true"] {
@@ -288,7 +319,7 @@
   background: var(--superficie-2);
 }
 
-/* ---------- Links as buttons ---------- */
+/* Text links */
 .link {
   background: none;
   border: 0;
@@ -297,7 +328,7 @@
   color: var(--tinta);
   cursor: pointer;
   font: inherit;
-  font-weight: 500;
+  font-weight: 550;
 }
 .link:hover {
   color: var(--marca);
@@ -308,69 +339,71 @@
   font-weight: 400;
 }
 
-/* ---------- Empty state ---------- */
+/* Empty state */
 .vazio-estado {
   text-align: center;
-  padding: 3rem 1.5rem;
+  padding: 2.75rem 1.35rem;
   color: var(--tinta-2);
 }
 .vazio-estado .icone {
-  font-size: 2.5rem;
-  margin-bottom: 0.75rem;
-  opacity: 0.5;
+  font-size: 2.25rem;
+  margin-bottom: 0.65rem;
+  opacity: 0.45;
 }
 .vazio-estado h3 {
   color: var(--tinta);
-  margin-bottom: 0.35rem;
-  font-size: 1.1rem;
+  margin-bottom: 0.3rem;
+  font-size: 1.05rem;
 }
 .vazio-estado p {
-  max-width: 360px;
-  margin: 0 auto 1.25rem;
-  font-size: 0.92rem;
+  max-width: 340px;
+  margin: 0 auto 1.1rem;
+  font-size: 0.9rem;
 }
 
-/* ---------- KPI Indicators (Dashboard) ---------- */
+/* KPI indicators */
 .indicadores {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 0.85rem;
-  margin: 1.25rem 0 1.75rem;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 0.65rem;
+  margin: 1rem 0 1.35rem;
 }
 .indicador {
   background: var(--superficie);
   border: 1px solid var(--linha);
   border-radius: var(--raio-lg);
-  padding: 1rem 1.1rem;
+  padding: 0.85rem 0.95rem;
   box-shadow: var(--elevacao);
-  transition: transform var(--trans), box-shadow var(--trans);
-  cursor: default;
+  transition: border-color var(--trans);
 }
 .indicador:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 16px rgba(15, 30, 25, 0.08);
+  border-color: var(--linha-forte);
 }
 .indicador .valor {
-  font-size: 1.65rem;
+  font-size: 1.5rem;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   letter-spacing: -0.03em;
   line-height: 1.15;
-  margin-bottom: 0.2rem;
+  margin-bottom: 0.15rem;
+  font-family: var(--fonte-mono);
 }
 .indicador .rotulo {
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   color: var(--tinta-2);
   font-weight: 550;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
 }
 .indicador.alerta .valor { color: var(--alerta); }
 .indicador.critico .valor { color: var(--critico); }
 .indicador.ok .valor { color: var(--ok); }
 
-/* ---------- Section cards on dashboard ---------- */
+/* Dashboard panels */
 .painel-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1rem;
+  gap: 0.85rem;
 }
 @media (max-width: 900px) {
   .painel-grid { grid-template-columns: 1fr; }
@@ -386,22 +419,20 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.9rem 1.15rem;
+  padding: 0.75rem 1rem;
   border-bottom: 1px solid var(--linha);
   background: var(--superficie-2);
 }
 .painel-card-header h2 {
-  font-size: 0.95rem;
+  font-size: 0.88rem;
   font-weight: 650;
 }
-.painel-card-body {
-  padding: 0.5rem 0;
-}
+.painel-card-body { padding: 0.35rem 0; }
 .painel-item {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 0.65rem 1.15rem;
+  gap: 0.65rem;
+  padding: 0.55rem 1rem;
   border-bottom: 1px solid var(--linha);
   transition: background var(--trans);
 }
@@ -410,70 +441,71 @@
 .painel-item .info { flex: 1; min-width: 0; }
 .painel-item .info strong {
   display: block;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .painel-item .info small {
   color: var(--tinta-2);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
 }
 
-/* ---------- Quick actions ---------- */
+/* Quick actions */
 .acoes-rapidas {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 1.5rem;
+  gap: 0.4rem;
+  margin-bottom: 1.15rem;
 }
 .acoes-rapidas .btn {
   background: var(--superficie);
   box-shadow: var(--elevacao);
 }
 
-/* ---------- Command palette ---------- */
+/* Command palette */
 .cmd-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(10, 18, 15, 0.45);
+  background: rgba(8, 12, 10, 0.5);
   backdrop-filter: blur(3px);
   z-index: 200;
   display: grid;
   place-items: start center;
-  padding-top: 12vh;
+  padding-top: 11vh;
 }
 .cmd-palette {
-  width: min(560px, 94vw);
+  width: min(540px, 94vw);
   background: var(--superficie);
   border: 1px solid var(--linha);
   border-radius: var(--raio-xl);
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 22px 56px rgba(0, 0, 0, 0.22);
   overflow: hidden;
 }
 .cmd-palette input {
   width: 100%;
   border: 0;
-  padding: 1rem 1.25rem;
-  font-size: 1.05rem;
+  padding: 0.95rem 1.15rem;
+  font-size: 1rem;
   background: transparent;
   border-bottom: 1px solid var(--linha);
   outline: none;
 }
 .cmd-lista {
-  max-height: 320px;
+  max-height: 300px;
   overflow-y: auto;
-  padding: 0.4rem;
+  padding: 0.35rem;
 }
 .cmd-item {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 0.65rem 0.85rem;
+  gap: 0.65rem;
+  padding: 0.58rem 0.8rem;
   border-radius: var(--raio);
   cursor: pointer;
   color: var(--tinta);
   font-weight: 500;
+  font-size: 0.9rem;
 }
 .cmd-item:hover,
 .cmd-item[aria-selected="true"] {
@@ -482,15 +514,15 @@
 }
 .cmd-item .atalho {
   margin-left: auto;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   color: var(--tinta-3);
   font-family: var(--fonte-mono);
 }
 
-/* ---------- Status dots ---------- */
+/* Status dots */
 .dot {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   flex-shrink: 0;
 }
@@ -499,23 +531,32 @@
 .dot.alerta { background: var(--alerta); }
 .dot.neutro { background: var(--tinta-3); }
 
-/* ---------- Loading ---------- */
-.carregando {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-  padding: 2.5rem;
+/* Shared notes */
+.nota {
+  font-size: 0.82rem;
   color: var(--tinta-2);
+  margin: 0.35rem 0 0.75rem;
+  line-height: 1.45;
 }
-.spinner {
-  width: 20px;
-  height: 20px;
-  border: 2px solid var(--linha);
-  border-top-color: var(--marca);
-  border-radius: 50%;
-  animation: spin 0.7s linear infinite;
+.saudacao {
+  color: var(--tinta-2);
+  font-size: 0.88rem;
+  margin-bottom: 0.15rem;
 }
-@keyframes spin {
-  to { transform: rotate(360deg); }
+
+/* Legacy mini buttons used in some modules */
+.btn-mini {
+  padding: 0.22rem 0.48rem;
+  font-size: 0.76rem;
+  border: 1px solid var(--linha);
+  background: var(--superficie);
+  border-radius: var(--raio);
+  cursor: pointer;
+  font: inherit;
+  color: var(--tinta);
+  margin-left: 0.15rem;
+}
+.btn-mini:hover {
+  background: var(--superficie-2);
+  border-color: var(--linha-forte);
 }

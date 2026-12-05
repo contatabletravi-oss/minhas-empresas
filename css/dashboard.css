@@ -1,9 +1,2 @@
-/* Dashboard-specific refinements */
-.indicadores { margin-top: 0.5rem; }
-
-/* Welcome / greeting line */
-.saudacao {
-  color: var(--tinta-2);
-  font-size: 0.95rem;
-  margin-bottom: 0.25rem;
-}
+/* Dashboard refinements */
+.indicadores { margin-top: 0.35rem; }
