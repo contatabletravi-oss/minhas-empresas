@@ -12,10 +12,11 @@ Isolamento multi-tenant: todas as tabelas de negócio têm `workspace_id` e pol�
 ## O que foi melhorado (v2)
 
 ### Design system
-- Visual moderno e profissional (tipografia Inter, espaçamento consistente, sombras suaves, border-radius maior).
-- Tokens CSS bem definidos (superfícies, cores semânticas, elevação).
-- Tema claro/escuro refinado com melhor contraste.
-- Componentes padronizados: tabelas com header sticky, badges coloridos, cards, modais, empty states, skeletons de loading.
+- Visual de sistema de escritório: plano, denso, sem sombras nem gradientes, cantos de 3px.
+- Fonte do sistema (Segoe UI no Windows), sem dependência de Google Fonts.
+- Tokens CSS em `css/global.css` (superfícies, texto, linhas, cor principal, estados, barra lateral).
+- Tema claro/escuro com os mesmos tokens.
+- Tabelas com cabeçalho fixo e linhas alternadas; indicadores em faixa única; etiquetas de situação retangulares.
 
 ### Navegação e UX
 - Menu lateral **agrupado** (Operacional / Gestão / Sistema) com hierarquia visual.
