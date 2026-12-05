@@ -1,18 +1,85 @@
-# Central Contábil — Etapa 1 (Fundação)
+# Central Contábil
 
-## Arquitetura
-Frontend estático (HTML/CSS/JS em módulos ES) → Supabase (Auth, PostgreSQL com RLS, Storage privado) → Vercel.
+Sistema para escritórios contábeis gerenciarem empresas clientes, obrigações fiscais, tarefas, guias, documentos e Fator R.
+
+**Frontend estático (HTML/CSS/JS em módulos ES) → Supabase (Auth, PostgreSQL + RLS, Storage) → Vercel.**
+
 Toda autorização está no banco (RLS + `has_role`); esconder botões é só conveniência.
-Isolamento: todas as tabelas de negócio têm `workspace_id` e políticas por `is_member`/`has_role`.
+Isolamento multi-tenant: todas as tabelas de negócio têm `workspace_id` e políticas por `is_member` / `has_role`.
+
+---
+
+## O que foi melhorado (v2)
+
+### Design system
+- Visual moderno e profissional (tipografia Inter, espaçamento consistente, sombras suaves, border-radius maior).
+- Tokens CSS bem definidos (superfícies, cores semânticas, elevação).
+- Tema claro/escuro refinado com melhor contraste.
+- Componentes padronizados: tabelas com header sticky, badges coloridos, cards, modais, empty states, skeletons de loading.
+
+### Navegação e UX
+- Menu lateral **agrupado** (Operacional / Gestão / Sistema) com hierarquia visual.
+- **Command Palette** (`Ctrl+K` / `Cmd+K` ou botão ⌘K) para navegação rápida.
+- Menu mobile em drawer com overlay.
+- Botão de tema e notificações com ícones mais limpos.
+- Dashboard com saudação personalizada, ações rápidas e indicadores em cards com hierarquia visual (alerta/crítico).
+
+### Login
+- Tela de autenticação mais polida, com marca e placeholders úteis.
+
+### Arquitetura (mantida)
+- Segurança continua 100% no RLS do Supabase.
+- Módulos ES, serviços separados, utils de formatação brasileira.
+- Roles: administrador, contador, fiscal, departamento_pessoal, auxiliar.
+
+---
 
 ## Configuração
-1. Crie um projeto no Supabase e execute `supabase/migrations/0001_fundacao.sql` no SQL Editor.
-2. Em Authentication → URL Configuration, informe a URL da Vercel (e `http://localhost:3000` para testes).
-3. Local: crie `js/config/env.js` com
-   `export const ENV = { SUPABASE_URL: '...', SUPABASE_ANON_KEY: '...' };` e rode `npx serve .`
+
+1. Crie um projeto no Supabase e execute as migrations em `supabase/migrations/` (em ordem) no SQL Editor.
+2. Em **Authentication → URL Configuration**, informe a URL da Vercel e `http://localhost:3000` para testes.
+3. Local: crie `js/config/env.js` com:
+   ```js
+   export const ENV = { SUPABASE_URL: '...', SUPABASE_ANON_KEY: '...' };
+   ```
+   Depois rode `npx serve .` (ou qualquer static server).
 4. Vercel: defina as variáveis `SUPABASE_URL` e `SUPABASE_ANON_KEY` (chave **anon**, nunca a Service Role).
    O build executa `scripts/gerar-config.js`.
 
 ## Perfis e permissões (resumo)
-- administrador: tudo; contador: empresas, catálogo e obrigações; fiscal: obrigações, guias e documentos;
-  auxiliar: leitura e tarefas atribuídas; departamento_pessoal: reservado.
+
+| Perfil                | Acesso principal                                              |
+|-----------------------|---------------------------------------------------------------|
+| administrador         | Tudo (equipe, empresas, catálogo, obrigações, documentos…)    |
+| contador              | Empresas, catálogo, obrigações, guias, documentos, tarefas    |
+| fiscal                | Obrigações, guias, documentos e tarefas                       |
+| auxiliar              | Leitura + tarefas atribuídas a ele                            |
+| departamento_pessoal  | Reservado para expansão futura                                |
+
+## Atalhos
+
+- `Ctrl+K` / `Cmd+K` — Command Palette (ir para qualquer tela)
+- Menu lateral — clique no ícone ☰ para recolher (desktop) ou abrir drawer (mobile)
+
+## Estrutura principal
+
+```
+css/           → design system (global + componentes)
+js/modules/    → páginas e UI
+js/services/   → chamadas ao Supabase
+js/utils/      → formatação, validação, importação
+pages/         → shells HTML das rotas
+supabase/      → migrations SQL
+assets/modelos → planilhas de importação
+```
+
+## Roadmap sugerido (próximas melhorias)
+
+- [ ] Realtime (Supabase Realtime) para notificações e status de obrigações
+- [x] Kanban de tarefas com drag-and-drop
+- [x] Calendário unificado (obrigações + tarefas) com deep links
+- [ ] Gráficos no dashboard (Chart.js)
+- [ ] Busca global de empresas/obrigações no command palette
+- [ ] PWA / instalação no desktop
+- [ ] Auditoria de alterações (activity log)
+- [ ] Anexos com preview e versionamento mais rico

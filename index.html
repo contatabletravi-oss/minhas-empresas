@@ -1,93 +1,84 @@
 <!doctype html>
 <html lang="pt-BR" data-tema="claro">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dashboard — Central Contábil</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="css/global.css">
 <link rel="stylesheet" href="css/componentes.css">
-<link rel="stylesheet" href="css/obrigacoes.css">
 <link rel="stylesheet" href="css/dashboard.css">
 </head>
 <body>
-<div class="app">
-  <aside class="lateral">
-    <div class="marca">▦ <span class="txt">Central Contábil</span></div>
-    <nav class="nav" aria-label="Principal">
-      <a href="/" aria-current="page">▤ <span class="txt">Dashboard</span></a>
-      <a href="/pages/empresas">▣ <span class="txt">Empresas</span></a>
-      <a href="/pages/obrigacoes">☑ <span class="txt">Obrigações</span></a>
-      <a href="/pages/catalogo">☰ <span class="txt">Catálogo</span></a>
-      <a href="/pages/automacao">⟳ <span class="txt">Automação</span></a>
-      <a href="/pages/calendario">▥ <span class="txt">Calendário</span></a>
-      <a href="/pages/tarefas">✓ <span class="txt">Tarefas</span></a>
-      <a href="/pages/guias">▤ <span class="txt">Impostos e guias</span></a>
-      <a href="/pages/documentos">▢ <span class="txt">Documentos</span></a>
-      <a href="/pages/fator-r">％ <span class="txt">Fator R</span></a>
-      <a href="/pages/relatorios">▧ <span class="txt">Relatórios</span></a>
-      <a href="/pages/importar">⇪ <span class="txt">Importar planilhas</span></a>
-      <a href="/pages/notificacoes">🔔 <span class="txt">Notificações</span></a>
-      <a href="/pages/equipe">☻ <span class="txt">Equipe</span></a>
-    </nav>
-  </aside>
-  <header class="topo">
-    <button class="btn" id="btn-menu" aria-label="Recolher ou expandir menu">☰</button>
-    <strong id="workspace-nome"></strong><span class="espaco"></span>
-    <small id="usuario-email"></small>
-    <a class="btn" id="sino" href="/pages/notificacoes" aria-label="Notificações">🔔<span id="sino-n" hidden></span></a><button class="btn" id="btn-tema">Tema</button>
-    <button class="btn" id="btn-sair">Sair</button>
-  </header>
-  <main id="conteudo">
-    <h1>Dashboard</h1><p style="color:var(--tinta-2);margin:0">O que vence e o que precisa de atenção.</p>
-    <div class="indicadores" id="indicadores" aria-live="polite"></div>
-    <div id="vazio"></div>
-    <div id="painel"></div>
-  </main>
-</div>
-<div id="avisos"></div>
-
-<template id="tpl-onboarding">
-  <div class="login"><form class="login-caixa" id="form-ws">
-    <h1>Crie seu ambiente de trabalho</h1>
-    <p class="sub">Dê um nome ao escritório. Você será o administrador.</p>
-    <label class="campo">Nome do escritório<input id="ws-nome" required minlength="2"></label>
-    <p class="erro" id="ws-erro" role="alert"></p>
-    <button class="btn btn-primario" style="width:100%">Criar ambiente</button>
-  </form></div>
-</template>
-
 <script type="module">
-import { exigirSessao, obterWorkspace, criarWorkspace, sair } from './js/modules/autenticacao.js';
-import { iniciarLayout, aplicarPreferenciasLocais, aviso } from './js/modules/layout.js';
+import { iniciarPagina } from './js/modules/shell.js';
 import { carregarIndicadores } from './js/modules/dashboard.js';
 import { montarPainel } from './js/modules/dashboard-painel.js';
-import { iniciarSino } from './js/modules/sino.js';
-import { iniciarSeletor } from './js/modules/workspaces.js';
-import { mostrarOnboarding } from './js/modules/onboarding.js';
 
-aplicarPreferenciasLocais();
-const user = await exigirSessao();
-if (user) {
-  document.getElementById('btn-sair').onclick = sair;
-  let ws, falhou = false;
-  try { ws = await obterWorkspace(); } catch (e) { falhou = true; console.error(e); aviso('Erro ao carregar o ambiente: ' + e.message, 'erro'); }
-  if (falhou) {
-    document.getElementById('conteudo').insertAdjacentHTML('beforeend', '<p class="erro">Não foi possível carregar o ambiente. Abra o console (F12) para ver o erro.</p>');
-  } else if (!ws) {                // primeiro acesso: aceitar convite ou criar o ambiente
-    await mostrarOnboarding();
-  } else {
-    iniciarLayout(user, ws);
-    iniciarSino();
-    iniciarSeletor(ws);
-    try {
-      const itens = await carregarIndicadores();
-      document.getElementById('indicadores').innerHTML = itens.map(i =>
-        `<div class="ind ${i.critico ? 'critico' : i.alerta ? 'alerta' : ''}"><div class="n">${i.valor}</div><div class="r">${i.rotulo}</div></div>`).join('');
-      if (itens.find(i => i.id === 'empresas').valor === 0)
-        document.getElementById('vazio').innerHTML = '<div class="vazio">Nenhuma empresa cadastrada ainda. <a href="/pages/empresas">Cadastre a primeira empresa</a>.</div>';
-    } catch (e) { aviso('Não foi possível carregar os indicadores: ' + e.message, 'erro'); }
-    montarPainel(document.getElementById('painel'), { ws, aviso }).catch(e => { console.error(e); aviso('Não foi possível montar o painel: ' + e.message, 'erro'); });
+const ctx = await iniciarPagina('/');
+if (ctx) {
+  const { main, ws, user, aviso, podeEditar, podeObrigacoes } = ctx;
+  const hora = new Date().getHours();
+  const saudacao = hora < 12 ? 'Bom dia' : hora < 18 ? 'Boa tarde' : 'Boa noite';
+  const primeiroNome = (user.email || '').split('@')[0].split(/[._]/)[0];
+  const nomeExibir = primeiroNome ? primeiroNome.charAt(0).toUpperCase() + primeiroNome.slice(1) : '';
+
+  main.innerHTML = `
+    <div class="cabecalho">
+      <div>
+        <p class="saudacao">${saudacao}${nomeExibir ? ', ' + nomeExibir : ''}</p>
+        <h1>Dashboard</h1>
+        <p class="sub">O que vence e o que precisa de atenção agora.</p>
+      </div>
+    </div>
+
+    <div class="acoes-rapidas">
+      ${podeObrigacoes ? '<a class="btn" href="/pages/obrigacoes">Ver obrigações</a>' : ''}
+      ${podeEditar ? '<a class="btn" href="/pages/empresas">Empresas</a>' : ''}
+      <a class="btn" href="/pages/tarefas">Tarefas</a>
+      <a class="btn" href="/pages/calendario">Calendário</a>
+      <a class="btn" href="/pages/importar">Importar planilha</a>
+    </div>
+
+    <div class="indicadores" id="indicadores" aria-live="polite">
+      <div class="indicador skeleton" style="height:78px"></div>
+      <div class="indicador skeleton" style="height:78px"></div>
+      <div class="indicador skeleton" style="height:78px"></div>
+      <div class="indicador skeleton" style="height:78px"></div>
+      <div class="indicador skeleton" style="height:78px"></div>
+      <div class="indicador skeleton" style="height:78px"></div>
+    </div>
+
+    <div id="vazio"></div>
+    <div id="painel"></div>
+  `;
+
+  try {
+    const itens = await carregarIndicadores();
+    const el = document.getElementById('indicadores');
+    el.innerHTML = itens.map(i => {
+      let cls = 'indicador';
+      if (i.critico) cls += ' critico';
+      else if (i.alerta) cls += ' alerta';
+      else if (i.ok) cls += ' ok';
+      return `<div class="${cls}" data-id="${i.id}">
+        <div class="valor">${i.valor ?? '—'}</div>
+        <div class="rotulo">${i.rotulo}</div>
+      </div>`;
+    }).join('');
+  } catch (err) {
+    console.error(err);
+    document.getElementById('indicadores').innerHTML =
+      `<p class="erro">Não foi possível carregar os indicadores: ${err.message}</p>`;
+  }
+
+  try {
+    await montarPainel(document.getElementById('painel'), { ws, aviso });
+  } catch (err) {
+    console.error(err);
   }
 }
 </script>
-</body></html>
+</body>
+</html>
